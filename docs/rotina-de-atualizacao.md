@@ -10,7 +10,7 @@ Objetivo: ninguém vigia a documentação. Eventos acionam registro; validação
 - Validação semanal dos detectores -> comentário na issue de validação, sem commit se nada mudou.
 
 ## Validação
-- Semanal: uma issue de validação é aberta automaticamente; Muse confere docs contra estado real, corrige divergência em commit pequeno e fecha com resumo.
+- Semanal: o agente de validação dos detectores (domingos, fim da tarde) também confere a documentação contra o estado real, corrige divergência em commit pequeno, comenta ou fecha issues com evidência e avisa em uma mensagem só. Não há automação dentro do GitHub: o aplicativo não tem permissão para arquivos de automação.
 - Sem mudança real: fecha sem commit. Documentação viva não é documentação mexida à toa.
 
 ## Regras
