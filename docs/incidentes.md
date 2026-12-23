@@ -10,6 +10,10 @@ Um incidente = uma janela de impacto, não um aviso. Oscilações do mesmo servi
 
 Impacto, incidente e reporte no WhatsApp só após entidade/serviço ficar **mais de 5 minutos** fora. Queda de até 5 minutos não é identificada no reporte — nem nome, nem contagem identificável — embora o registro no banco continue sendo feito normalmente e nada seja apagado. Recuperação só é reportada se a janela fora passou de 5 minutos.
 
+## Sensores Alexa sem programação (Felipe, 23/12/2026)
+
+Sensor Alexa de próximo alarme, próximo lembrete ou próximo temporizador indisponível significa **sem programação**, não queda: não abre incidente nem problema pai em qualquer duração, e o caso do sensor de próximo alarme do Echo da sala está fechado. Só vira incidente se um horário futuro sumir antes da hora com o Echo online, ou se o Echo ficar offline pelas outras entidades do aparelho, respeitada a regra dos 5 minutos. O registro no banco/fila continua e nada é apagado.
+
 ## Quando abrir, quando só registrar
 
 - **Incidente completo:** janela fora acima de 5 minutos com impacto percebido ou serviço principal fora. Vira registro em `incidentes/` e issue espelho no GitHub.
