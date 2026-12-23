@@ -6,3 +6,8 @@ Modelo orientado a eventos: verificadores leves acordam o agente só em mudança
 - E-mail financeiro/segurança: 1 h. Aparelho novo na rede: 1 h.
 - Uptime Kuma via webhook para recebedor isolado com fila e deduplicação.
 Regra: alerta só na transição, sem repetição espaçada.
+
+## Regra dos 5 minutos (Felipe, 23/12/2026)
+Impacto, incidente e reporte no WhatsApp só após entidade/serviço ficar **mais de 5 minutos** fora. Queda de até 5 minutos não é identificada no reporte — nem nome, nem contagem identificável — embora o registro no banco continue sendo feito normalmente. Recuperação só é reportada se a janela fora passou de 5 minutos.
+
+Onde está aplicada: o detector interno da VM e o Node-RED continuam registrando/encaminhando o evento na hora para a fila do recebedor (banco); o filtro fica na camada de reporte — gate nos hooks `webhook-receiver-events` e `ha-entity-events` e instruções dos monitores agendados de entidades, recursos e validação semanal. Evento curto confirmado em silêncio continua no banco, só marcado como tratado; nada é apagado.

@@ -6,11 +6,15 @@ Processo aprovado por Felipe em 23 de dezembro de 2026 (fase 1, sem serviço nov
 
 Um incidente = uma janela de impacto, não um aviso. Oscilações do mesmo serviço em sequência curta entram no mesmo registro, com a linha do tempo completa. Aviso no WhatsApp continua curto; o detalhe fica no registro em `incidentes/`.
 
+## Regra dos 5 minutos (Felipe, 23/12/2026)
+
+Impacto, incidente e reporte no WhatsApp só após entidade/serviço ficar **mais de 5 minutos** fora. Queda de até 5 minutos não é identificada no reporte — nem nome, nem contagem identificável — embora o registro no banco continue sendo feito normalmente e nada seja apagado. Recuperação só é reportada se a janela fora passou de 5 minutos.
+
 ## Quando abrir, quando só registrar
 
-- **Incidente completo:** impacto percebido, serviço principal fora, ou mesma oscilação repetindo na mesma noite. Vira registro em `incidentes/` e issue espelho no GitHub.
-- **Registro curto:** entidade isolada caiu e voltou sem impacto; entra na linha do tempo do dia, sem avaliação de causa raiz própria e sem issue.
-- **Problema pai:** três incidentes do mesmo padrão em sete dias, um padrão que voltou depois de ação preventiva, ou oscilação repetida muitas vezes numa mesma janela. A causa raiz é avaliada no problema pai, não incidente a incidente.
+- **Incidente completo:** janela fora acima de 5 minutos com impacto percebido ou serviço principal fora. Vira registro em `incidentes/` e issue espelho no GitHub.
+- **Registro curto:** entidade isolada caiu e voltou sem impacto, ou qualquer queda de até 5 minutos; fica só no registro interno/banco, sem identificação no reporte, sem avaliação de causa raiz própria e sem issue.
+- **Problema pai:** três incidentes do mesmo padrão em sete dias, um padrão que voltou depois de ação preventiva, ou oscilação repetida muitas vezes numa mesma janela — inclusive quedas curtas repetidas, que entram no problema pai sem serem identificadas uma a uma no reporte. A causa raiz é avaliada no problema pai, não incidente a incidente.
 - **Avaliação de causa raiz:** depois da recuperação, com os logs da janela ainda dentro da retenção de 14 dias. Se a evidência não fechar, o estado honesto é `não determinada`, com as hipóteses e o que faltou para provar.
 
 ## Campos do registro
