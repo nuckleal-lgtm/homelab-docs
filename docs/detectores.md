@@ -1,8 +1,8 @@
 # Detectores e monitoramento
 Modelo orientado a eventos: verificadores leves acordam o agente só em mudança; agendamentos antigos são rede de segurança até validação semanal provar cobertura.
 - Entidades do HA indisponíveis: 5 min.
-- PS5/Xbox para Backloggd: 15 min.
-- LG CX Crunchyroll via celular na rede local: 5 min.
+- PS5/Xbox para Backloggd: fase 3 do Node-RED por evento desde 25/12/2026 (monitor interno lê o recorder a cada 60 s, transição de título vai ao fluxo "Jogos PS5 Xbox" com deduplicação de 15 min por plataforma+título e entra na fila do recebedor; fallback direto para a fila se o Node não responder; unknown/sem título não gera evento). Detector de 15 min e check diário seguem em paralelo como rede de segurança até a validação de domingo comparar cobertura; nada desligado ou espaçado antes da prova. Login do Backloggd não vai para a VM.
+- Crunchyroll/MyAnimeList: check 2x no mês (dias 1 e 15) desde 25/12/2026; detector da LG CX desativado, sem validação contínua via TV.
 - E-mail financeiro/segurança: 1 h. Aparelho novo na rede: 1 h.
 - Uptime Kuma via webhook para recebedor isolado com fila e deduplicação.
 Regra: alerta só na transição, sem repetição espaçada.
